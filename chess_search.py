@@ -54,3 +54,57 @@ def evaluate(board: chess.Board) -> int:
     if board.is_check():
         score += -35 if board.turn == chess.WHITE else 35
     return score
+
+
+@dataclass
+class Result:
+    scenario: str
+    depth: int
+    algorithm: str
+    nodes: int
+    time_ms: float
+    best_move: str
+    pv: str
+    score_cp: int
+
+
+def search(board: chess.Board, depth: int, alpha_beta: bool) -> Result:
+    nodes = 0
+    def visit(d: int, alpha: int, beta: int) -> tuple[int, list[chess.Move]]:
+        nonlocal nodes
+        nodes += 1
+        if d == 0 or board.is_game_over(claim_draw=True):
+            return evaluate(board), []
+        maximizing = board.turn == chess.WHITE
+        best = -10**9 if maximizing else 10**9
+        best_line: list[chess.Move] = []
+        moves = list(board.legal_moves)
+        for move in moves:
+            board.push(move)
+            value, line = visit(d - 1, alpha, beta)
+            board.pop()
+            if (maximizing and value > best) or (not maximizing and value < best):
+                best, best_line = value, [move] + line
+            if alpha_beta:
+                if maximizing:
+                    alpha = max(alpha, best)
+                else:
+                    beta = min(beta, best)
+                if alpha >= beta:
+                    break
+        return best, best_line
+    t0 = time.perf_counter()
+    score, line = visit(depth, -10**9, 10**9)
+    elapsed = (time.perf_counter() - t0) * 1000
+    pv_board = board.copy()
+    pv_tokens = []
+    for index, move in enumerate(line):
+        if pv_board.turn == chess.WHITE:
+            pv_tokens.append(f"{pv_board.fullmove_number}.")
+        elif index == 0:
+            pv_tokens.append(f"{pv_board.fullmove_number}...")
+        pv_tokens.append(pv_board.san(move))
+        pv_board.push(move)
+    return Result("White to Move" if board.turn else "Black to Move", depth,
+                  "Alpha-Beta" if alpha_beta else "MiniMax", nodes, round(elapsed, 3),
+                  board.san(line[0]) if line else "—", board.variation_san(line) if line else "—", score)
