@@ -108,3 +108,42 @@ def search(board: chess.Board, depth: int, alpha_beta: bool) -> Result:
     return Result("White to Move" if board.turn else "Black to Move", depth,
                   "Alpha-Beta" if alpha_beta else "MiniMax", nodes, round(elapsed, 3),
                   board.san(line[0]) if line else "—", board.variation_san(line) if line else "—", score)
+
+    
+def run(output: Path, depths: list[int]) -> list[Result]:
+    results = []
+    for white_to_move in (True, False):
+        board = chess.Board(START_FEN)
+        board.turn = white_to_move
+        if not board.is_valid():
+            raise ValueError(f"Invalid initial board for {white_to_move=}: {board.status()}")
+        for depth in depths:
+            # Same move ordering in both algorithms; Alpha-Beta pruning remains directly comparable.
+            for ab in (False, True):
+                result = search(board, depth, ab)
+                results.append(result)
+                print(f"{result.scenario} depth {depth} {result.algorithm}: {result.nodes} nodes, {result.time_ms:.3f} ms", flush=True)
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "results.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(asdict(results[0]).keys()))
+        w.writeheader(); w.writerows(asdict(r) for r in results)
+    (output / "results.json").write_text(json.dumps([asdict(r) for r in results], indent=2), encoding="utf-8")
+    return results
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--depths", nargs="+", type=int, default=[1, 2, 3, 4])
+    parser.add_argument("--output", type=Path, default=Path("results"))
+    args = parser.parse_args()
+    if any(d < 1 for d in args.depths):
+        parser.error("Depths must be positive integers")
+    results = run(args.output, args.depths)
+    print("Scenario | Depth | Algorithm | Nodes | Time ms | Best move | PV | Score (cp)")
+    for r in results:
+        print(f"{r.scenario} | {r.depth} | {r.algorithm} | {r.nodes} | {r.time_ms:.3f} | {r.best_move} | {r.pv} | {r.score_cp}")
+    print(f"\nSaved {len(results)} real measurements to {args.output.resolve()}")
+
+
+if __name__ == "__main__":
+    main()
