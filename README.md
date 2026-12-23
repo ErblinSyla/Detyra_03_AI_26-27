@@ -1,28 +1,27 @@
 # Detyra 3 – MiniMax dhe Alpha-Beta në shah
 
-Projekt Python për analizimin e pozicionit endgame të dhënë në detyrë, si për White to Move ashtu edhe për Black to Move. Implementimi përdor `python-chess` vetëm për FEN, lëvizjet ligjore, SAN dhe gjendjet terminale; MiniMax dhe Alpha-Beta janë implementuar në `chess_search.py`.
+Analiza e pozicionit të detyrës për të bardhët dhe të zinjtë në radhë. Algoritmet MiniMax dhe Alpha-Beta janë implementuar në `chess_search.py`. Biblioteka `python-chess` përdoret për FEN, gjenerimin e lëvizjeve ligjore, shënimin SAN dhe gjendjet terminale.
 
-## Ekzekutimi
+## Ekzekutimi në Windows
+
+Hap PowerShell në dosjen e projektit dhe ekzekuto komandat e mëposhtme me Python 3.10 ose më të ri të instaluar.
 
 ```powershell
-python -m pip install -r requirements.txt
-python chess_search.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe chess_search.py
 ```
 
-Komanda parazgjedhje analizon thellësitë 1–4 për të dy skenarët, me të dy algoritmet. CSV dhe JSON me rezultatet reale krijohen te `results/`. Thellësitë mund të ndryshohen, p.sh. `python chess_search.py --depths 1 2 3 --output results`.
+Nëse komanda `python` nuk njihet, provo `py -3 -m venv .venv` për hapin e parë. Kërkimi i plotë në thellësinë 4 mund të zgjasë disa minuta. Rezultatet shfaqen në terminal dhe ruhen te `results/results.csv` dhe `results/results.json`. Ekzekutimi i ri i mbishkruan këta dy skedarë.
 
-## Si numërohen nyjet
+Për një ekzekutim më të shkurtër pa mbishkruar matjet e dorëzimit përdor
 
-Një nyje është çdo pozicion që viziton rekursioni, përfshirë pozicionin rrënjë dhe pozicionet në thellësinë e fundit. Nyjet e terminalit të parakohshëm gjithashtu numërohen. Kështu krahasimi i algoritmeve përdor të njëjtin përkufizim.
+```powershell
+.\.venv\Scripts\python.exe chess_search.py --depths 1 2 --output results_demo
+```
 
-## Vlerësimi
+## Rezultatet dhe raporti
 
-Rezultati raportohet në centipawn nga këndvështrimi i të bardhëve: material (ushtar 100, kalë 320, oficer 330, torë 500, mbretëreshë 900), avancimi i ushtarëve, centralizimi i figurave, siguria e mbretit, lëvizshmëria dhe mat/remi. Pozitiv do të thotë avantazh i të bardhëve. Në MiniMax të bardhët maksimizojnë dhe të zinjtë minimizojnë.
+`RAPORTI.md` përmban tabelën e matjeve, krahasimin dhe interpretimin. CSV dhe JSON përmbajnë skenarin, thellësinë, algoritmin, nyjet, kohën në ms, lëvizjen, variacionin kryesor (PV) dhe pikët në centipawn.
 
-## Interpretimi i rezultateve
-
-Në të njëjtën thellësi dhe pozicion, MiniMax dhe Alpha-Beta duhet të japin të njëjtin rezultat optimal. Alpha-Beta zakonisht viziton më pak nyje; koha mund të luhatet nga zhurma e sistemit dhe madhësia e vogël e këtij pozicioni. PV është linja më e mirë sipas funksionit heuristik në horizontin e kërkimit, jo garanci për rezultat loje deri në fund.
-
-## Dorëzimi
-
-Skedari `RAPORTI.md` shpjegon algoritmet, gjetjet e matjeve dhe kufizimet. Tabela e plotur gjenerohet pas ekzekutimit dhe ruhet te `results/results.csv`.
+Një nyje është çdo pozicion i vizituar nga rekursioni, përfshirë rrënjën. Pikët pozitive favorizojnë të bardhët. PV përshkruan linjën më të mirë brenda thellësisë së kërkuar. Koha varet nga kompjuteri dhe ngarkesa e tij.

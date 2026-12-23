@@ -1,0 +1,17 @@
+scenario,depth,algorithm,nodes,time_ms,best_move,pv,score_cp
+White to Move,1,MiniMax,9,4.779,Qxd5,1. Qxd5,973
+White to Move,1,Alpha-Beta,9,4.249,Qxd5,1. Qxd5,973
+White to Move,2,MiniMax,214,97.399,Qxd5,1. Qxd5 f5,955
+White to Move,2,Alpha-Beta,25,10.346,Qxd5,1. Qxd5 f5,955
+White to Move,3,MiniMax,4547,2178.065,Qxd5,1. Qxd5 f6 2. Qf7+,1008
+White to Move,3,Alpha-Beta,245,113.046,Qxd5,1. Qxd5 f6 2. Qf7+,1008
+White to Move,4,MiniMax,109986,50606.873,Qxd5,1. Qxd5 f5 2. Qe5+ Kg8,963
+White to Move,4,Alpha-Beta,907,408.462,Qxd5,1. Qxd5 f5 2. Qe5+ Kg8,963
+Black to Move,1,MiniMax,29,10.89,Qxf3+,1...Qxf3+,-1002
+Black to Move,1,Alpha-Beta,29,9.929,Qxf3+,1...Qxf3+,-1002
+Black to Move,2,MiniMax,508,242.654,Qxf3+,1...Qxf3+ 2. Kxf3,6
+Black to Move,2,Alpha-Beta,161,69.873,Qxf3+,1...Qxf3+ 2. Kxf3,6
+Black to Move,3,MiniMax,12720,5981.296,Qxd4,1...Qxd4 2. Kh3 Qxf2,-246
+Black to Move,3,Alpha-Beta,2841,1415.853,Qxd4,1...Qxd4 2. Kh3 Qxf2,-246
+Black to Move,4,MiniMax,289748,135662.59,Qxd4,1...Qxd4 2. Kh3 Qd7+ 3. Qf5,-100
+Black to Move,4,Alpha-Beta,15621,6980.79,Qxd4,1...Qxd4 2. Kh3 Qd7+ 3. Qf5,-100

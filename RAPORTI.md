@@ -1,48 +1,57 @@
 # Raporti i Detyrës 3
 
-## Qëllimi dhe pozicioni
+## Pozicioni dhe qëllimi
 
-Detyra analizon FEN-in `8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1` në dy mënyra: me të bardhët në radhë dhe me të zinjtë në radhë. Pjesa tjetër e pozicionit mbahet e njëjtë. Përdorim rregullat ligjore të shahut dhe gjenerojmë të gjitha lëvizjet e lejuara nga pozicioni.
+FEN-i i dhënë është `8/5pk1/6p1/3q4/3P4/5Q2/5PK1/8 w - - 0 1`. Analizohen dy skenarë duke ndryshuar vetëm radhën e lojës. Qëllimi është të gjendet lëvizja optimale brenda horizontit të kërkimit dhe të krahasohet kostoja e dy algoritmeve.
 
 ## Algoritmet
 
-MiniMax kërkon deri në thellësinë e caktuar. Të bardhët zgjedhin vlerën më të lartë, të zinjtë më të ulët; në çdo gjethe përdoret funksioni heuristik. Alpha-Beta bën të njëjtën zgjedhje, por mban kufijtë alpha dhe beta. Kur një degë nuk mund ta ndryshojë më vendimin e prindit, ajo ndërpritet. Kjo ruan vlerën optimale të MiniMax në horizontin e njëjtë, duke vizituar zakonisht më pak pozicione.
+MiniMax viziton lëvizjet ligjore deri në thellësinë e kërkuar ose deri në një gjendje terminale. Të bardhët maksimizojnë pikët, ndërsa të zinjtë i minimizojnë. Alpha-Beta përdor të njëjtin rend lëvizjesh dhe ruan kufijtë alpha dhe beta. Kur alpha bëhet më i madh ose i barabartë me beta, degët e mbetura të atij nyji ndërpriten. Vlera optimale në të njëjtën thellësi ruhet.
 
 ## Funksioni i vlerësimit
 
-Rezultati është në centipawn nga perspektiva e të bardhëve. Ai përfshin vlerat materiale të figurave, avancomin/ushtarin dhe qendrën për pozicionimin, afërsinë e mbretit ndaj mbretëreshës kundërshtare për sigurinë, lëvizshmërinë si avantazh pozicional, si dhe mat/rem. Të bardhët kërkojnë rezultat pozitiv, të zinjtë negativ. Vlerat janë heuristikë mësimore dhe nuk zëvendësojnë një motor të plotë shahu.
+Pikët janë në centipawn nga perspektiva e të bardhëve. Materiali vlerësohet me 100 për ushtarin, 320 për kalin, 330 për oficerin, 500 për torën dhe 900 për mbretëreshën. Pozicionimi shpërblen avancimin e ushtarëve dhe centralizimin e disa figurave. Siguria e mbretit merr parasysh afërsinë e mbretëreshës kundërshtare dhe shahun aktual. Diferenca e lëvizshmërisë pseudo-ligjore jep një term të vogël pozicional. Mati merr vlerë ±100000 dhe remi 0.
 
-## Matjet eksperimentale
+## Matjet
 
-Tabela e matjeve reale nga ky ekzekutim gjendet më poshtë. Skedarët `results/results.csv` dhe `results/results.json` ruajnë edhe skenarin, PV dhe pikët. Ekzekuto `python chess_search.py` për t'i rigjeneruar në kompjuterin ku do të dorëzohet detyra.
+Çdo nyje përfaqëson një thirrje të kërkimit, duke përfshirë rrënjën dhe gjethet. Koha matet me `time.perf_counter()` dhe raportohet në milisekonda. Tabela dhe skedarët në `results/` vijnë nga një ekzekutim i plotë në këtë kompjuter.
 
-| Skenari | Thellësia | Algoritmi | Nyjet | Koha (ms) | Lëvizja më e mirë | Pikët (cp) |
-|:--|--:|:--|--:|--:|:--|--:|
-| White to Move | 1 | MiniMax | 9 | 4.897 | Qxd5 | 973 |
-| White to Move | 1 | Alpha-Beta | 9 | 6.494 | Qxd5 | 973 |
-| White to Move | 2 | MiniMax | 214 | 96.830 | Qxd5 | 955 |
-| White to Move | 2 | Alpha-Beta | 25 | 10.322 | Qxd5 | 955 |
-| White to Move | 3 | MiniMax | 4,547 | 2,220.160 | Qxd5 | 1,008 |
-| White to Move | 3 | Alpha-Beta | 245 | 113.730 | Qxd5 | 1,008 |
-| White to Move | 4 | MiniMax | 109,986 | 54,143.027 | Qxd5 | 963 |
-| White to Move | 4 | Alpha-Beta | 907 | 422.872 | Qxd5 | 963 |
-| Black to Move | 1 | MiniMax | 29 | 16.636 | Qxf3+ | -1,002 |
-| Black to Move | 1 | Alpha-Beta | 29 | 15.805 | Qxf3+ | -1,002 |
-| Black to Move | 2 | MiniMax | 508 | 224.780 | Qxf3+ | 6 |
-| Black to Move | 2 | Alpha-Beta | 161 | 82.100 | Qxf3+ | 6 |
-| Black to Move | 3 | MiniMax | 12,720 | 6,333.937 | Qxd4 | -246 |
-| Black to Move | 3 | Alpha-Beta | 2,841 | 1,449.116 | Qxd4 | -246 |
-| Black to Move | 4 | MiniMax | 289,748 | 146,480.949 | Qxd4 | -100 |
-| Black to Move | 4 | Alpha-Beta | 15,621 | 7,494.982 | Qxd4 | -100 |
+| Skenari | Thellësia | Algoritmi | Nyjet | Koha (ms) | Lëvizja | PV | Pikët (cp) |
+|:--|--:|:--|--:|--:|:--|:--|--:|
+| White to Move | 1 | MiniMax | 9 | 4.779 | Qxd5 | 1. Qxd5 | 973 |
+| White to Move | 1 | Alpha-Beta | 9 | 4.249 | Qxd5 | 1. Qxd5 | 973 |
+| White to Move | 2 | MiniMax | 214 | 97.399 | Qxd5 | 1. Qxd5 f5 | 955 |
+| White to Move | 2 | Alpha-Beta | 25 | 10.346 | Qxd5 | 1. Qxd5 f5 | 955 |
+| White to Move | 3 | MiniMax | 4,547 | 2178.065 | Qxd5 | 1. Qxd5 f6 2. Qf7+ | 1008 |
+| White to Move | 3 | Alpha-Beta | 245 | 113.046 | Qxd5 | 1. Qxd5 f6 2. Qf7+ | 1008 |
+| White to Move | 4 | MiniMax | 109,986 | 50606.873 | Qxd5 | 1. Qxd5 f5 2. Qe5+ Kg8 | 963 |
+| White to Move | 4 | Alpha-Beta | 907 | 408.462 | Qxd5 | 1. Qxd5 f5 2. Qe5+ Kg8 | 963 |
+| Black to Move | 1 | MiniMax | 29 | 10.890 | Qxf3+ | 1...Qxf3+ | -1002 |
+| Black to Move | 1 | Alpha-Beta | 29 | 9.929 | Qxf3+ | 1...Qxf3+ | -1002 |
+| Black to Move | 2 | MiniMax | 508 | 242.654 | Qxf3+ | 1...Qxf3+ 2. Kxf3 | 6 |
+| Black to Move | 2 | Alpha-Beta | 161 | 69.873 | Qxf3+ | 1...Qxf3+ 2. Kxf3 | 6 |
+| Black to Move | 3 | MiniMax | 12,720 | 5981.296 | Qxd4 | 1...Qxd4 2. Kh3 Qxf2 | -246 |
+| Black to Move | 3 | Alpha-Beta | 2,841 | 1415.853 | Qxd4 | 1...Qxd4 2. Kh3 Qxf2 | -246 |
+| Black to Move | 4 | MiniMax | 289,748 | 135662.590 | Qxd4 | 1...Qxd4 2. Kh3 Qd7+ 3. Qf5 | -100 |
+| Black to Move | 4 | Alpha-Beta | 15,621 | 6980.790 | Qxd4 | 1...Qxd4 2. Kh3 Qd7+ 3. Qf5 | -100 |
 
-Këto matje për Alpha-Beta përdorin rendin e parazgjedhur të lëvizjeve dhe nuk kanë heuristikë të veçantë për renditjen. Për këtë pozicion, numri i nyjeve u ul deri në rreth 99% në disa nivele të thella; koha e ekzekutimit tregon të njëjtin përfitim në këtë kompjuter. Në thellësinë 1, algoritmi nuk ka ende mundësi të presë degë, prandaj nyjet janë të barabarta.
+## Krahasimi i performancës
 
-Matja e kohës varet nga pajisja dhe ngarkesa e saj; krahasimet kohore duhen bërë në të njëjtin kompjuter. Nyje quhet çdo thirrje rekursive, përfshirë rrënjën. Në implementimin aktual gjenerimi i lëvizjeve ruan rendin e bibliotekës dhe është i njëjtë për të dy algoritmet.
+Ulja e nyjeve llogaritet me `(MiniMax − Alpha-Beta) / MiniMax × 100`. Ulja e kohës llogaritet në të njëjtën mënyrë duke përdorur kohët e matura.
 
-## Si lexohen rezultatet
+| Skenari | Thellësia | Ulja e nyjeve | Ulja e kohës |
+|:--|--:|--:|--:|
+| White to Move | 1 | 0.00% | 11.09% |
+| White to Move | 2 | 88.32% | 89.38% |
+| White to Move | 3 | 94.61% | 94.81% |
+| White to Move | 4 | 99.18% | 99.19% |
+| Black to Move | 1 | 0.00% | 8.82% |
+| Black to Move | 2 | 68.31% | 71.20% |
+| Black to Move | 3 | 77.67% | 76.33% |
+| Black to Move | 4 | 94.61% | 94.85% |
 
-Për secilin skenar dhe thellësi, krahaso rezultatin dhe lëvizjen MiniMax me Alpha-Beta. Pritet që rezultati optimal të jetë i njëjtë (mund të ketë lëvizje alternative me të njëjtën vlerë), ndërsa Alpha-Beta të ketë më pak nyje. Thellësi më e madhe rrit numrin e pozicioneve dhe e bën zgjedhjen të varet nga më shumë përgjigje kundërshtare. PV është linja më e mirë vetëm brenda horizontit të kërkuar.
+Në të gjitha çiftet pikët dhe lëvizja e parë përputhen. Në thellësinë 1 numri i nyjeve është i njëjtë. Në thellësitë më të mëdha, Alpha-Beta ndërpret degë dhe ul ndjeshëm numrin e nyjeve në këtë pozicion. Koha në nivelet e shkurtra mund të luhatet për shkak të ngarkesës së sistemit. Me rritjen e thellësisë, MiniMax analizon shumë më tepër pozicione dhe kostoja rritet.
 
-## Kufizime
+## Përfundimi dhe kufizimet
 
-Kërkimi është me thellësi fikse, pa iterative deepening, transposition table apo qetësim taktik; prandaj PV dhe vlerësimi nuk janë analizë e plotë e fundit të lojës. Koha për një pozicion kaq të vogël mund të jetë e ulët dhe të luhatet. Për këtë arsye nyjet janë krahasimi më i qëndrueshëm i kursimit nga pruning.
+Alpha-Beta ruajti rezultatin optimal të MiniMax në të gjitha matjet dhe uli numrin e nyjeve në thellësitë 2–4. PV tregon vijën e zgjedhur brenda horizontit të kërkimit. Vlerësimi është heuristik dhe kërkimi ka thellësi fikse, ndaj rezultatet mund të ndryshojnë në thellësi të tjera. Matjet kohore varen nga pajisja dhe mund të ndryshojnë në ekzekutime të përsëritura.

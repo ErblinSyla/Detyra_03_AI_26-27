@@ -7,7 +7,6 @@ import json
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Callable
 
 import chess
 
@@ -96,15 +95,6 @@ def search(board: chess.Board, depth: int, alpha_beta: bool) -> Result:
     t0 = time.perf_counter()
     score, line = visit(depth, -10**9, 10**9)
     elapsed = (time.perf_counter() - t0) * 1000
-    pv_board = board.copy()
-    pv_tokens = []
-    for index, move in enumerate(line):
-        if pv_board.turn == chess.WHITE:
-            pv_tokens.append(f"{pv_board.fullmove_number}.")
-        elif index == 0:
-            pv_tokens.append(f"{pv_board.fullmove_number}...")
-        pv_tokens.append(pv_board.san(move))
-        pv_board.push(move)
     return Result("White to Move" if board.turn else "Black to Move", depth,
                   "Alpha-Beta" if alpha_beta else "MiniMax", nodes, round(elapsed, 3),
                   board.san(line[0]) if line else "—", board.variation_san(line) if line else "—", score)

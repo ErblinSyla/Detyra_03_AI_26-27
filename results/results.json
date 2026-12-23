@@ -1,0 +1,162 @@
+[
+  {
+    "scenario": "White to Move",
+    "depth": 1,
+    "algorithm": "MiniMax",
+    "nodes": 9,
+    "time_ms": 4.779,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5",
+    "score_cp": 973
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 1,
+    "algorithm": "Alpha-Beta",
+    "nodes": 9,
+    "time_ms": 4.249,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5",
+    "score_cp": 973
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 2,
+    "algorithm": "MiniMax",
+    "nodes": 214,
+    "time_ms": 97.399,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5 f5",
+    "score_cp": 955
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 2,
+    "algorithm": "Alpha-Beta",
+    "nodes": 25,
+    "time_ms": 10.346,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5 f5",
+    "score_cp": 955
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 3,
+    "algorithm": "MiniMax",
+    "nodes": 4547,
+    "time_ms": 2178.065,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5 f6 2. Qf7+",
+    "score_cp": 1008
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 3,
+    "algorithm": "Alpha-Beta",
+    "nodes": 245,
+    "time_ms": 113.046,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5 f6 2. Qf7+",
+    "score_cp": 1008
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 4,
+    "algorithm": "MiniMax",
+    "nodes": 109986,
+    "time_ms": 50606.873,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5 f5 2. Qe5+ Kg8",
+    "score_cp": 963
+  },
+  {
+    "scenario": "White to Move",
+    "depth": 4,
+    "algorithm": "Alpha-Beta",
+    "nodes": 907,
+    "time_ms": 408.462,
+    "best_move": "Qxd5",
+    "pv": "1. Qxd5 f5 2. Qe5+ Kg8",
+    "score_cp": 963
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 1,
+    "algorithm": "MiniMax",
+    "nodes": 29,
+    "time_ms": 10.89,
+    "best_move": "Qxf3+",
+    "pv": "1...Qxf3+",
+    "score_cp": -1002
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 1,
+    "algorithm": "Alpha-Beta",
+    "nodes": 29,
+    "time_ms": 9.929,
+    "best_move": "Qxf3+",
+    "pv": "1...Qxf3+",
+    "score_cp": -1002
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 2,
+    "algorithm": "MiniMax",
+    "nodes": 508,
+    "time_ms": 242.654,
+    "best_move": "Qxf3+",
+    "pv": "1...Qxf3+ 2. Kxf3",
+    "score_cp": 6
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 2,
+    "algorithm": "Alpha-Beta",
+    "nodes": 161,
+    "time_ms": 69.873,
+    "best_move": "Qxf3+",
+    "pv": "1...Qxf3+ 2. Kxf3",
+    "score_cp": 6
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 3,
+    "algorithm": "MiniMax",
+    "nodes": 12720,
+    "time_ms": 5981.296,
+    "best_move": "Qxd4",
+    "pv": "1...Qxd4 2. Kh3 Qxf2",
+    "score_cp": -246
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 3,
+    "algorithm": "Alpha-Beta",
+    "nodes": 2841,
+    "time_ms": 1415.853,
+    "best_move": "Qxd4",
+    "pv": "1...Qxd4 2. Kh3 Qxf2",
+    "score_cp": -246
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 4,
+    "algorithm": "MiniMax",
+    "nodes": 289748,
+    "time_ms": 135662.59,
+    "best_move": "Qxd4",
+    "pv": "1...Qxd4 2. Kh3 Qd7+ 3. Qf5",
+    "score_cp": -100
+  },
+  {
+    "scenario": "Black to Move",
+    "depth": 4,
+    "algorithm": "Alpha-Beta",
+    "nodes": 15621,
+    "time_ms": 6980.79,
+    "best_move": "Qxd4",
+    "pv": "1...Qxd4 2. Kh3 Qd7+ 3. Qf5",
+    "score_cp": -100
+  }
+]
